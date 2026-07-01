@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Descuento Papelería</title>
+</head>
+
+<body>
+
+    <h2>Descuento de Temporada</h2>
+
+    <script>
+
+        // Pedir datos
+        let producto = prompt("Ingrese el nombre del producto:");
+        let precio = parseFloat(prompt("Ingrese el precio del producto:"));
+        let porcentaje = parseFloat(prompt("Ingrese el porcentaje de descuento:"));
+
+        // Validar porcentaje
+        if (porcentaje < 1 || porcentaje > 70) {
+
+            alert("Porcentaje no válido, debe estar entre 1% y 70%");
+
+        } else {
+
+            // Calcular descuento
+            let descuento = precio * porcentaje / 100;
+            let precioFinal = precio - descuento;
+
+            // Operador ternario
+            let mensaje = porcentaje > 50
+                ? "¡Oferta especial!"
+                : "Precio de temporada";
+
+            // Mostrar resultados
+            document.write("<h2>Resultado</h2>");
+
+            document.write("Producto: " + producto + "<br>");
+
+            document.write(
+                "Precio original: $" +
+                precio.toLocaleString("es-CO") +
+                "<br>"
+            );
+
+            document.write(
+                "Descuento: $" +
+                descuento.toLocaleString("es-CO") +
+                "<br>"
+            );
+
+            document.write(
+                "Precio final: $" +
+                precioFinal.toLocaleString("es-CO") +
+                "<br><br>"
+            );
+
+            document.write("<strong>" + mensaje + "</strong>");
+
+        }
+
+    </script>
+
+</body>
+
+</html>

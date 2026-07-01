@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Cambio</title>
+</head>
+
+<body>
+
+    <h2>Calculadora de Cambio</h2>
+
+    <script>
+
+        // Pedir datos
+        let compra = parseFloat(prompt("Ingrese el valor de la compra:"));
+        let entregado = parseFloat(prompt("Ingrese el dinero entregado:"));
+
+        // Verificar resultados
+
+        if (entregado < compra) {
+
+            let faltante = compra - entregado;
+
+            alert(
+                "Dinero insuficiente, faltan $" +
+                faltante.toLocaleString("es-CO")
+            );
+
+        } else if (entregado == compra) {
+
+            alert("No hay cambio");
+
+        } else {
+
+            let cambio = entregado - compra;
+
+            document.write("<h2>Resultado</h2>");
+
+            document.write(
+                "Valor de la compra: $" +
+                compra.toLocaleString("es-CO") +
+                "<br>"
+            );
+
+            document.write(
+                "Dinero entregado: $" +
+                entregado.toLocaleString("es-CO") +
+                "<br>"
+            );
+
+            document.write(
+                "<strong>Cambio: $" +
+                cambio.toLocaleString("es-CO") +
+                "</strong>"
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Planes de Datos</title>
+</head>
+
+<body>
+
+    <h2>Planes de Telefonía</h2>
+
+    <script>
+
+        // Pedir datos
+        let nombre = prompt("Ingrese su nombre:");
+        let plan = parseInt(prompt("Ingrese el número del plan (1, 2 o 3):"));
+
+        // Formatear el nombre
+        nombre = nombre.toLowerCase();
+        nombre = nombre.charAt(0).toUpperCase() + nombre.slice(1);
+
+        let nombrePlan;
+        let gigas;
+        let precio;
+
+        // Determinar el plan
+        switch (plan) {
+
+            case 1:
+                nombrePlan = "Plan 1";
+                gigas = "2 GB";
+                precio = 25000;
+                break;
+
+            case 2:
+                nombrePlan = "Plan 2";
+                gigas = "5 GB";
+                precio = 45000;
+                break;
+
+            case 3:
+                nombrePlan = "Plan 3";
+                gigas = "10 GB";
+                precio = 75000;
+                break;
+
+            default:
+                alert("Plan no disponible");
+        }
+
+        // Mostrar información si el plan es válido
+        if (plan >= 1 && plan <= 3) {
+
+            document.write("<h2>Información del Cliente</h2>");
+
+            document.write("Nombre: " + nombre + "<br>");
+            document.write("Plan: " + nombrePlan + "<br>");
+            document.write("Datos incluidos: " + gigas + "<br>");
+            document.write("Valor mensual: $" + precio.toLocaleString("es-CO"));
+
+        }
+
+    </script>
+
+</body>
+
+</html>
